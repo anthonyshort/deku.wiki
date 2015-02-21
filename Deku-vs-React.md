@@ -37,7 +37,7 @@ DOM updates in Deku are batched and performed on the next frame using the browse
 
 ## Testing Components
 
-The components you create with Deku are actually just simple constructor functions. There's nothing special about them. They just define the hooks the the entity behind the scenes will use when rendering your component. This means you can easily test components by creating instances of them:
+The components you create with Deku are actually just simple constructor functions. There's nothing special about them. They just define the hooks that the entity behind the scenes will use when rendering your component. This means you can easily test components by creating instances of them:
 
 ```js
 var Button = component({
