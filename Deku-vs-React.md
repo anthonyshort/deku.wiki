@@ -10,8 +10,6 @@ By building Deku in small modules, and avoiding support for older browsers, we e
 
 The API for React is actually quite good. The component API is small and easy to get your head around. But the whole thing still relies on globals and global state. Components you create with React need the library to be used later. The consumer of your component shouldn't care what library is used, but I'll touch on this next.
 
-JSX is nice, but having a lot of template code inline inside your component just ends up messy. We need something that allows us to break apart the render function. We keep the virtual DOM syntax simple and encourage small functions for building up templates, rather than sticking HTML throughout the component.
-
 ## Independent Components
 
 React components rely on using the `React` global to mount/render components onto the page. This means you can only really have one version of React on your page at once, and all your components need to work on the same version. This is essentially a global.
