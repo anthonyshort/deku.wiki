@@ -1,5 +1,47 @@
 The Component classes are what define parts of your UI. There are two type of data you need to use - `props` and `state` - or external and internal data. `props` is an immutable object of state passed down from the parent component or scene. `state` is internal data that only this component cares about. `state` can only be updated internally and `props` are updated externally.
 
+## component([proto Object]) => `Component`
+
+Create a new `Component` class. It takes an optional `proto` object that extends the prototype.
+
+```js
+var {component,dom} = require('deku');
+
+var Button = component({
+  render: function(props, state){
+    return dom('button', props.text);
+  }
+});
+```
+
+As a shortcut for simple components, you can just pass in a render function:
+
+```js
+var Button = component(function(props, state){
+  return dom('button', props.text);
+});
+```
+
+Since the `Component` is just a plain constructor function, you can extend the prototype:
+
+```js
+var Button = component();
+
+Button.prototype.render = function(props, state){
+  return dom('button', props.text);
+};
+```
+
+Or even just initialize them for testing:
+
+```js
+var button = new Button();
+button.on('change', function(state){
+  assert(state.text === 'Hello Steve!');
+});
+button.propsChanged({ name: 'Steve' });
+```
+
 #### Component.render(el HTMLElement, [props Object]) => `Scene`
 
 Render the component to the DOM using `el` as the container and set the props. This returns a `Scene` object that manages all of the components within the graph.
