@@ -1,5 +1,3 @@
-# Quick Start
-
 This tutorial will get you up and running with Deku in your project. It will run you through installing Deku and then creating a simple component. Deku has a similar API to React, so if you've used that before it should be easy to figure out how it works.
 
 ## 1. Install Deku
