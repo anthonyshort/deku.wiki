@@ -64,5 +64,3 @@ var Button = component()
 ```
 
 From here you can mixin objects, or listen to events on the component.
-
-[Learn more](https://github.com/segmentio/deku/blob/master/docs/api.md#componentuseplugin-objectfunction--self) about plugins.
