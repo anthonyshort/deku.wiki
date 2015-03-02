@@ -10,6 +10,13 @@ Deku is a library for creating UI components. It uses a virtual DOM to render co
 * Handles all event delegation for you without virtual events.
 * Batched and optimized updates using `requestAnimationFrame`.
 
+## Get Started
+
+* [[Installing]]
+* [[Quick Start]]
+* [[Using JSX]]
+* [[Deku vs React]]
+
 ## Browser Support
 
 [![Sauce Test Status](https://saucelabs.com/browser-matrix/deku.svg)](https://saucelabs.com/u/deku)
