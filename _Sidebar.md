@@ -1,4 +1,5 @@
 ### Getting Started 
+* [Installing](/segmentio/deku/wiki/Installing)
 * [Quick Start](/segmentio/deku/wiki/Quick-Start)
 * [Deku vs. React](/segmentio/deku/wiki/deku-vs-react)
 
