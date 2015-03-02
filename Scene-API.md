@@ -1,5 +1,3 @@
-## Scene
-
 When rendering a Component to the DOM, a scene object is returned that handles rendering the tree of components on each frame using `requestAnimationFrame`.
 
 ```js
