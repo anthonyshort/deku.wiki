@@ -2,7 +2,7 @@ This tutorial will get you up and running with Deku in your project. It will run
 
 What you'll need know:
 
-* How to use [Browserify](http://browserify.org)
+* How to use [Browserify](http://browserify.org) and [Babel](https://github.com/babel/babelify) 
 * How to write ES6 JavaScript
 
 ## 1. Install Deku
