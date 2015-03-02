@@ -1,22 +1,22 @@
-### Browserify/Node:
+#### Browserify/Node:
 
 ```
 npm install deku
 ```
 
-### Duo: 
+#### Duo: 
 
 ```
 var deku = require('segmentio/deku');
 ```
 
-### Bower:
+#### Bower:
 
 ```
 bower install deku
 ```
 
-### Manual
+#### Manual
 
 Or download and use them manually:
 
