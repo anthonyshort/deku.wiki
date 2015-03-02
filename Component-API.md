@@ -1,5 +1,3 @@
-# Component API
-
 The Component classes are what define parts of your UI. There are two type of data you need to use - `props` and `state` - or external and internal data. `props` is an immutable object of state passed down from the parent component or scene. `state` is internal data that only this component cares about. `state` can only be updated internally and `props` are updated externally.
 
 #### Component.render(el HTMLElement, [props Object]) => `Scene`
