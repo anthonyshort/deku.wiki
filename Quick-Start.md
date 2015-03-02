@@ -1,5 +1,10 @@
 This tutorial will get you up and running with Deku in your project. It will run you through installing Deku and then creating a simple component. Deku has a similar API to React, so if you've used that before it should be easy to figure out how it works.
 
+What you'll need know:
+
+* How to use [Browserify](http://browserify.org)
+* How to write ES6 JavaScript
+
 ## 1. Install Deku
 
 You can install Deku using npm, Bower, Duo or you can simply download the built files and add them as a script tag to your page.
@@ -236,4 +241,3 @@ export Button;
 ```
 
 The comment at the top lets Babel know how to translate the JSX syntax in the `dom` format.
-
