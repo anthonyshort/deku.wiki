@@ -66,8 +66,3 @@ var Button = component()
 From here you can mixin objects, or listen to events on the component.
 
 [Learn more](https://github.com/segmentio/deku/blob/master/docs/api.md#componentuseplugin-objectfunction--self) about plugins.
-
-## Immutable State Atom
-
-Taking ideas from Om and other libraries, the next step for Deku is to place the state of all components into an immutable data structure. This will allow extremely fast diffing and updating of components and will allow the entire scene state to be serialized. The user will continue using state and props as they normally do, but behind the scenes everything will get much faster.
-
