@@ -1,5 +1,7 @@
 ## dom
 
+Deku uses [virtualize](https://github.com/anthonyshort/virtualize) to render virtual DOM trees.
+
 #### dom(type String, attributes Object, children Array)
 
 The `dom` function is what is used to create virtual nodes. You'll use this instead of traditional templates. There are a number of signatures for this method to make creating nodes easy. You can leave out the `attributes` or the `children` parameter.
