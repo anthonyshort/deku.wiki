@@ -18,6 +18,4 @@ bower install deku
 
 #### Manual
 
-Or download and use them manually:
-
-* [deku.js](https://raw.githubusercontent.com/segmentio/deku/master/index.js)
+[Download deku.js](https://raw.githubusercontent.com/segmentio/deku/master/index.js)
