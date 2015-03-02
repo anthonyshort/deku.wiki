@@ -2,8 +2,6 @@
 * [Quick Start](/segmentio/deku/wiki/Quick-Start)
 * [Deku vs. React](/segmentio/deku/wiki/deku-vs-react)
 
----
-
 ### API
 * [Component API](/segmentio/deku/wiki/Component-API)
 * [Scene API](/segmentio/deku/wiki/Scene-API)
