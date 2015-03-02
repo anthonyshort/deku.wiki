@@ -14,12 +14,6 @@ scene.setProps({ todos: data }, function(){
 
 Set the `props` on the top-most component in the tree. This will invalidate the scene and the entire tree of components will be re-rendered on the next frame. Pass in a function that will be called after the scene has been updated.
 
-It also returns a Promise if the environment supports them, so you can use that instead of the callback.
-
-```js
-var promise = scene.setProps({ todos: data });
-```
-
 #### scene.pause()
 
 ```js
@@ -41,9 +35,5 @@ Resume rendering of the scene on each frame.
 Remove the scene and all components from the DOM. This will call the unmount hook on every component in the tree.
 
 #### scene.update()
-
-Update the components in the scene if the scene is currently dirty.
-
-#### scene.channel()
 
 Update the components in the scene if the scene is currently dirty.
