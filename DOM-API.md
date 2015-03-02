@@ -1,4 +1,6 @@
-Deku uses [virtualize](https://github.com/anthonyshort/virtualize) to render virtual DOM trees.
+Deku uses [virtualize](https://github.com/anthonyshort/virtualize) to render virtual DOM trees. This is a separate module that is not included directly in Deku.
+
+---
 
 #### dom(type String, attributes Object, children Array)
 
