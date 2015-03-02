@@ -219,25 +219,3 @@ Up till now you've seen one lifecycle hook, `render`, but there are a few more:
 * `afterUnmount`
 
 You can add any of these as functions to hook into the component at any point. You can learn more about it in the [Component API](https://github.com/segmentio/deku/wiki/api-component) page.
-
-## 9. JSX
-
-If you've been using the ES6 syntax up until this point, there's a good chance you're using [Babel](http://babeljs.io) to transpile your code back into ES5. Babel also has support for JSX. You can enable it using a comment at the top of your file:
-
-```jsx
-/** @jsx dom */
-
-import {component,dom} from 'deku';
-
-let Button = component({
-  render() {
-    return (
-      <button>Click me</button>
-    );
-  }
-});
-
-export Button;
-```
-
-The comment at the top lets Babel know how to translate the JSX syntax in the `dom` format.
