@@ -1,4 +1,4 @@
-# Getting Started 
+### Getting Started 
 
 * [Quick Start](/segmentio/deku/wiki/Quick-Start)
 
