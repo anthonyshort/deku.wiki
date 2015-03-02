@@ -3,7 +3,7 @@
 * [[Installing]]
 * [[Quick Start]]
 * [[Using JSX]]
-* [[Deku vs. React]]
+* [[Deku vs React]]
 
 **API**
 
