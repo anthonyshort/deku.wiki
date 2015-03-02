@@ -1,11 +1,11 @@
-** Getting Started ** 
+**Getting Started** 
 
 * [[Installing]]
 * [[Quick Start]]
 * [[Using JSX]]
 * [[Deku vs. React]]
 
-** API **
+**API**
 
 * [[Component API]]
 * [[Scene API]]
