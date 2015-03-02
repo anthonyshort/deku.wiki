@@ -1,0 +1,241 @@
+# Quick Start
+
+This tutorial will get you up and running with Deku in your project. It will run you through installing Deku and then creating a simple component. Deku has a similar API to React, so if you've used that before it should be easy to figure out how it works.
+
+## 1. Install Deku
+
+You can install Deku using npm, Bower, Duo or you can simply download the built files and add them as a script tag to your page.
+
+For this tutorial, I'm going to show you how to use Browserify. This is the recommended approach if you're looking to do server-side rendering. I'm also going to assume an ES6 syntax.
+
+```
+npm install --save deku
+```
+
+## 2. Write your first component
+ 
+Create an `button.js` file and import `deku` (remember we're using ES6 syntax):
+
+```js
+import {component,dom} from 'deku';
+``` 
+
+First, let's talk about `component`. This lets us create Component classes similar to React's `React.createClass` function. The main difference is that in Deku these are basically just hooks defining what to do during the Component's lifecycle.
+
+```js
+import {component,dom} from 'deku';
+
+let Button = component({
+  render() {
+    return dom('button', null, ['Click me']);
+  }
+});
+
+export Button;
+```
+
+This creates a simple component that will render a `Button` element. The `dom` function is a simple DSL for building DOM trees. It uses [virtualize](https://github.com/anthonyshort/virtualize) behind the scenes. The syntax looks like this:
+
+```
+dom(type String, attributes Object, children Array)
+```
+
+This returns a `VirtualNode` that can be rendered by Deku's default renderer. You can learn more about virtualize on it's [project page](https://github.com/anthonyshort/virtualize). Virtualize uses the same syntax as `React.createElement` and other virtual DOM libraries which is why JSX also works with Deku.
+
+We can also use alternative, shorter `dom` functions if we remove the second parameter:
+
+```js
+dom('Button', ['Click me']);
+```
+
+It will assume the `attributes` are `null`. Then because there is only one child we can also remove that array:
+
+```js
+dom('Button', 'Click me');
+```
+
+## 3. Add a click handler
+
+Deku can handle adding event handlers and will manage all of the delegation for you. We can add an `onClick` attribute that points to a function:
+
+ ```js
+let Button = component({
+  onClick(e) {
+    console.log('Clicked!');
+  },
+  render() {
+    return dom('button', { onClick: this.onClick }, 'Click me');
+  }
+});
+```
+
+There are special attributes for [every native DOM event](https://github.com/anthonyshort/virtualize/blob/master/lib/element.js#L13). Unlike React, we don't create synthetic events. Because we're only targeting IE10+ we can capture every DOM event.
+
+## 4. Render to the page
+
+In your `index.js` file, we'll require this component and then render it to the page.
+
+```js
+import Button from './button';
+
+Button.render(document.body);
+```
+
+This will append a `Button` component to the page. You can click it and see it logging in the console.
+
+Wrap your code up with `browserify` in the command line and add that compiled script to your page:
+
+```html
+<script src="bundle.js"></script>
+```
+
+Load up the page and you should see your button in all of it's glory.
+
+## 5. Adding props
+
+Every component has two types of state - external and internal. These are `props` and `state` respectively. 
+
+External state is passed in from parent components, or any other external data source. 
+
+Internal state is controlled by the component and cannot be accessed from the outside. Think of internal state like `open` and `closed` and other bits of small internal data that affect the rendered component.
+
+Lets pass some props into the Button to change what text is rendered.
+
+```js
+Button.render(document.body, {
+  text: 'Hello World'
+});
+```
+
+And access this in our render method:
+
+```js
+let Button = component({
+  onClick(e) {
+    console.log('Clicked!');
+  },
+  render(props) {
+    return dom('button', { onClick: this.onClick }, props.text);
+  }
+});
+```
+
+Build and reload your page again to see the button with updated text.
+
+## 6. Adding state
+
+Let's add some internal state. We'll set a counter and then increment this counter each time the button is pressed.
+
+```js
+let Button = component({
+  onClick(e, props, state) {
+    var count = state.count || 0;
+    this.setState({ count: count += 1 })
+  },
+  render(props, state) {
+    return dom('div', [
+      dom('button', { onClick: this.onClick }, props.text),
+      dom('span', 'Clicked ' + state.count || 0 + ' times')
+    ]);
+  }
+});
+```
+
+You'll notice a couple of things here:
+
+* We've wrapped our button in a div and added text in a span that shows the number of times the button has been pressed.
+* We've added props and state parameters. Handlers are also passed the props and state after the event object.
+* We're calling `setState` to mutate the state.
+
+Changing the state won't affect the rendering of the component until the browsers next animation frame. On the next frame, all changes are bundled up and the component is rendered once.
+
+At this point there are some important things to remember:
+
+* The render method MUST return a `dom` object.
+* The render method can only return one `dom` object.
+* props cannot be changed from within the component.
+* state cannot be changed from outside the component.
+
+## 7. Composing components
+
+The best part about components is that they can be composed within each other. For example, let's say we've create another component that renders a form and we want to add our custom button:
+
+```js
+import Button from './button';
+import {component,dom} from 'deku';
+
+let Form = component({
+  render(props, state) {
+    return dom('form', [
+      dom('input', { type: text }),
+      dom(Button, { text: 'Submit' })
+    ]);
+  }
+})
+
+export Form;
+```
+
+You'll notice we've imported our `Button` and we're using it in the `render` method. Instead of adding a tag name for what would normally be a HTML element, we've added the component, and passed in some props.
+
+```js
+dom(Button, { text: 'Submit' })
+```
+
+This is just like doing `Button.render()` but within the context of another component. Data flows downwards, so you could even do something like this:
+
+```js
+Form.render(document.body, {
+  submitText: 'Save'
+});
+```
+
+And then pass it down:
+
+```js
+let Form = component({
+  render(props, state) {
+    return dom('form', [
+      dom('input', { type: text }),
+      dom(Button, { text: props.submitText })
+    ]);
+  }
+})
+```
+
+## 8. Lifecycle hooks
+
+Up till now you've seen one lifecycle hook, `render`, but there are a few more:
+
+* `beforeMount`
+* `afterMount`
+* `beforeUpdate`
+* `afterUpdate`
+* `propsChanged`
+* `beforeUnmount`
+* `afterUnmount`
+
+You can add any of these as functions to hook into the component at any point. You can learn more about it in the [Component API](https://github.com/segmentio/deku/wiki/api-component) page.
+
+## 9. JSX
+
+If you've been using the ES6 syntax up until this point, there's a good chance you're using [Babel](http://babeljs.io) to transpile your code back into ES5. Babel also has support for JSX. You can enable it using a comment at the top of your file:
+
+```jsx
+/** @jsx dom */
+
+import {component,dom} from 'deku';
+
+let Button = component({
+  render() {
+    return (
+      <button>Click me</button>
+    );
+  }
+});
+
+export Button;
+```
+
+The comment at the top lets Babel know how to translate the JSX syntax in the `dom` format.
+
