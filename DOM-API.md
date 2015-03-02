@@ -1,5 +1,3 @@
-## dom
-
 Deku uses [virtualize](https://github.com/anthonyshort/virtualize) to render virtual DOM trees.
 
 #### dom(type String, attributes Object, children Array)
