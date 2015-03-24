@@ -80,11 +80,13 @@ In your `index.js` file, we'll require this component and then render it to the 
 
 ```js
 import Button from './button';
+import {scene,render} from 'deku';
 
-Button.render(document.body);
+var app = scene(Button);
+render(app, document.body);
 ```
 
-This will append a `Button` component to the page. You can click it and see it logging in the console.
+This will append a `Button` component to the page. You can click it and see it logging in the console. We first create a Scene using the `Button` component as the root. The scene manages the component tree and controls the state of the world. We then render this scene to the DOM using the `render` method. You can also render the scene as a string using `renderString`.
 
 Wrap your code up with `browserify` in the command line and add that compiled script to your page:
 
@@ -105,12 +107,12 @@ Internal state is controlled by the component and cannot be accessed from the ou
 Lets pass some props into the Button to change what text is rendered.
 
 ```js
-Button.render(document.body, {
-  text: 'Hello World'
-});
+app.setProps({ text: "Hello World" })
 ```
 
-And access this in our render method:
+The renderer will see this change on the scene and re-render on the next frame using `requestAnimationFrame`. 
+
+We can access these props in our render method:
 
 ```js
 let Button = component({
@@ -185,15 +187,17 @@ You'll notice we've imported our `Button` and we're using it in the `render` met
 dom(Button, { text: 'Submit' })
 ```
 
-This is just like doing `Button.render()` but within the context of another component. Data flows downwards, so you could even do something like this:
+This is just like doing `.setProps()` but within the context of another component. Data flows downwards, so you could even do something like this:
 
 ```js
-Form.render(document.body, {
+var app = scene(Form)
+app.setProps({
   submitText: 'Save'
 });
+render(app, document.body);
 ```
 
-And then pass it down:
+And then pass it all the way down the tree:
 
 ```js
 let Form = component({
