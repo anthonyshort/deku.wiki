@@ -222,4 +222,4 @@ Up till now you've seen one lifecycle hook, `render`, but there are a few more:
 * `beforeUnmount`
 * `afterUnmount`
 
-You can add any of these as functions to hook into the component at any point. You can learn more about it in the [Component API](https://github.com/segmentio/deku/wiki/api-component) page.
+You can add any of these as functions to hook into the component at any point. You can learn more about it in the [Component API](https://github.com/segmentio/deku/wiki/Component-API) page.
